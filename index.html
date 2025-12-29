@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>INONE STUDIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <h1>INONE STUDIO 🎬</h1>
+    <button id="startBtn" style="display:none;">START</button>
+</div>
+
+<!-- MAIN EDITOR -->
+<div class="editor" id="editor" style="display:none;">
+
+    <!-- LEFT PANEL -->
+    <aside class="tools">
+
+        <h2 class="logo">INONE STUDIO 🎬</h2>
+
+        <!-- ADD TEXT -->
+        <button class="tool-btn" onclick="togglePanel('textPanel')">➕ Add Text</button>
+        <div class="tool-panel" id="textPanel">
+            <input type="text" id="textInput" placeholder="Enter text">
+            <button id="addTextBtn">Add Text</button>
+            <button id="updateTextBtn">Update Text</button>
+            <button id="deleteTextBtn">Delete Text</button>
+
+            <label>Size</label>
+            <input type="range" id="textSize" min="14" max="80" value="26">
+
+            <label>Color</label>
+            <input type="color" id="textColor" value="#ffff00">
+
+            <label>Font</label>
+            <select id="textFont">
+                <option>Arial</option>
+                <option>Verdana</option>
+                <option>Georgia</option>
+                <option>Impact</option>
+                <option>Courier New</option>
+            </select>
+        </div>
+
+        <!-- ADD IMAGE -->
+        <button class="tool-btn" onclick="togglePanel('imagePanel')">🖼 Add Image</button>
+        <div class="tool-panel" id="imagePanel">
+            <button id="addImageBtn">Upload Image</button>
+            <input type="file" id="imageInput" accept="image/*" hidden>
+
+            <label>Image Size</label>
+            <input type="range" id="imageSize" min="50" max="300" value="150">
+
+            <button id="deleteImageBtn">Delete Image</button>
+        </div>
+
+
+        <!-- VOICE -->
+        <button class="tool-btn" onclick="togglePanel('voicePanel')">🎤 Voice Over</button>
+        <div class="tool-panel" id="voicePanel">
+            <button id="startRecBtn">Start Recording</button>
+            <button id="stopRecBtn" disabled>Stop Recording</button>
+            <label>Voice Volume</label>
+            <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="1">
+            <audio id="voicePlayer" controls></audio>
+        </div>
+
+        <!-- MUSIC -->
+        <button class="tool-btn" onclick="togglePanel('musicPanel')">🎵 Background Music</button>
+        <div class="tool-panel" id="musicPanel">
+            <button id="addMusicBtn">Add Music</button>
+            <input type="file" id="musicInput" hidden>
+            <input type="range" id="musicSeek" min="0" value="0">
+            <label>Music Volume</label>
+            <input type="range" id="musicVolume" min="0" max="1" step="0.1" value="0.4">
+            <audio id="musicPlayer"></audio>
+        </div>
+
+       
+        <!-- UPLOAD VIDEO -->
+        <button class="tool-btn upload" id="uploadBtn">⬆ Upload Video</button>
+        <input type="file" id="videoInput" accept="video/*" hidden>
+
+        <!-- EXPORT -->
+        <button class="tool-btn export" id="exportBtn">📤 Export</button>
+
+    </aside>
+
+    <!-- PREVIEW -->
+    <main class="preview">
+        <div class="video-container">
+            <video id="videoPlayer" controls></video>
+            <div class="overlay" id="overlay"></div>
+        </div>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.6/dist/ffmpeg.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
